@@ -29,11 +29,11 @@ describe("rateLimiter middleware", () => {
       path: "/documents.export",
       mountPath: undefined, // No mount path
       ip: "127.0.0.1",
-      set: jest.fn(),
+      set: vi.fn(),
       request: {},
     } as unknown as Context;
 
-    await registerMiddleware(mockCtx, jest.fn());
+    await registerMiddleware(mockCtx, vi.fn());
 
     // Check if the rate limiter was registered
     const registeredPath = "/documents.export";
@@ -56,11 +56,11 @@ describe("rateLimiter middleware", () => {
       path: "/documents.export",
       mountPath: "/api", // This is set when router is mounted
       ip: "127.0.0.1",
-      set: jest.fn(),
+      set: vi.fn(),
       request: {},
     } as unknown as Context;
 
-    await registerMiddleware(mockCtxRegister, jest.fn());
+    await registerMiddleware(mockCtxRegister, vi.fn());
 
     // The rateLimiter middleware constructs fullPath = mountPath + path
     const registrationPath = "/api/documents.export";
@@ -71,7 +71,7 @@ describe("rateLimiter middleware", () => {
       path: "/documents.export",
       mountPath: "/api",
       ip: "127.0.0.1",
-      set: jest.fn(),
+      set: vi.fn(),
       request: {},
     } as unknown as Context;
 
@@ -93,7 +93,7 @@ describe("rateLimiter middleware", () => {
       path: "/some/random/path",
       mountPath: undefined,
       ip: "127.0.0.1",
-      set: jest.fn(),
+      set: vi.fn(),
       request: {},
     } as unknown as Context;
 
@@ -116,18 +116,18 @@ describe("rateLimiter middleware", () => {
       path: "/documents.export",
       mountPath: "/api",
       ip: "127.0.0.1",
-      set: jest.fn(),
+      set: vi.fn(),
       request: {},
     } as unknown as Context;
 
-    await registerMiddleware(mockCtxRegister, jest.fn());
+    await registerMiddleware(mockCtxRegister, vi.fn());
 
     // Check what key defaultRateLimiter will use (after fix)
     const mockCtxEnforce = {
       path: "/documents.export",
       mountPath: "/api",
       ip: "127.0.0.1",
-      set: jest.fn(),
+      set: vi.fn(),
       request: {},
     } as unknown as Context;
 
@@ -148,13 +148,13 @@ describe("rateLimiter middleware", () => {
       const token = JWT.sign({ id: userId, type: "session" }, "secret");
 
       const middleware = defaultRateLimiter();
-      const consumeSpy = jest.spyOn(RateLimiter.defaultRateLimiter, "consume");
+      const consumeSpy = vi.spyOn(RateLimiter.defaultRateLimiter, "consume");
       const ip = "192.168.1.1";
       const mockCtx = {
         path: "/some/path",
         mountPath: undefined,
         ip,
-        set: jest.fn(),
+        set: vi.fn(),
         request: {
           get: () => `Bearer ${token}`,
         },
@@ -163,7 +163,7 @@ describe("rateLimiter middleware", () => {
         },
       } as unknown as Context;
 
-      await middleware(mockCtx, jest.fn());
+      await middleware(mockCtx, vi.fn());
 
       expect(consumeSpy).toHaveBeenCalledWith(`user:${userId}:${ip}`);
       consumeSpy.mockRestore();
@@ -171,13 +171,13 @@ describe("rateLimiter middleware", () => {
 
     it("should fall back to IP when no token is provided", async () => {
       const middleware = defaultRateLimiter();
-      const consumeSpy = jest.spyOn(RateLimiter.defaultRateLimiter, "consume");
+      const consumeSpy = vi.spyOn(RateLimiter.defaultRateLimiter, "consume");
 
       const mockCtx = {
         path: "/some/path",
         mountPath: undefined,
         ip: "192.168.1.1",
-        set: jest.fn(),
+        set: vi.fn(),
         request: {
           get: () => undefined,
           body: {},
@@ -188,7 +188,7 @@ describe("rateLimiter middleware", () => {
         },
       } as unknown as Context;
 
-      await middleware(mockCtx, jest.fn());
+      await middleware(mockCtx, vi.fn());
 
       expect(consumeSpy).toHaveBeenCalledWith("192.168.1.1");
       consumeSpy.mockRestore();
@@ -198,13 +198,13 @@ describe("rateLimiter middleware", () => {
       const apiKeyToken = `${ApiKey.prefix}${"a".repeat(38)}`;
 
       const middleware = defaultRateLimiter();
-      const consumeSpy = jest.spyOn(RateLimiter.defaultRateLimiter, "consume");
+      const consumeSpy = vi.spyOn(RateLimiter.defaultRateLimiter, "consume");
 
       const mockCtx = {
         path: "/some/path",
         mountPath: undefined,
         ip: "192.168.1.1",
-        set: jest.fn(),
+        set: vi.fn(),
         request: {
           get: () => `Bearer ${apiKeyToken}`,
         },
@@ -213,7 +213,7 @@ describe("rateLimiter middleware", () => {
         },
       } as unknown as Context;
 
-      await middleware(mockCtx, jest.fn());
+      await middleware(mockCtx, vi.fn());
 
       expect(consumeSpy).toHaveBeenCalledWith("192.168.1.1");
       consumeSpy.mockRestore();
@@ -221,13 +221,13 @@ describe("rateLimiter middleware", () => {
 
     it("should fall back to IP when JWT is malformed", async () => {
       const middleware = defaultRateLimiter();
-      const consumeSpy = jest.spyOn(RateLimiter.defaultRateLimiter, "consume");
+      const consumeSpy = vi.spyOn(RateLimiter.defaultRateLimiter, "consume");
 
       const mockCtx = {
         path: "/some/path",
         mountPath: undefined,
         ip: "192.168.1.1",
-        set: jest.fn(),
+        set: vi.fn(),
         request: {
           get: () => "Bearer invalid-token",
         },
@@ -236,7 +236,7 @@ describe("rateLimiter middleware", () => {
         },
       } as unknown as Context;
 
-      await middleware(mockCtx, jest.fn());
+      await middleware(mockCtx, vi.fn());
 
       expect(consumeSpy).toHaveBeenCalledWith("192.168.1.1");
       consumeSpy.mockRestore();

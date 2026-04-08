@@ -1,0 +1,1 @@
+- [Vitest migration plan](project_vitest_migration.md) — Migrating Jest+Babel to Vitest with testcontainers for Postgres tests

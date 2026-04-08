@@ -7,6 +7,8 @@ initI18n();
 
 global.localStorage = localStorage;
 
-require("jest-fetch-mock").enableMocks();
+import createFetchMock from "vitest-fetch-mock";
+const fetchMocker = createFetchMock(vi);
+fetchMocker.enableMocks();
 
-jest.mock("~/utils/ApiClient");
+vi.mock("~/utils/ApiClient");

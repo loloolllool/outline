@@ -4,8 +4,8 @@ import { InternalError, ValidationError, NotFoundError } from "./errors";
 import onerror from "./onerror";
 
 // Mock the requestErrorHandler from Sentry
-jest.mock("@server/logging/sentry", () => ({
-  requestErrorHandler: jest.fn(),
+vi.mock("@server/logging/sentry", () => ({
+  requestErrorHandler: vi.fn(),
 }));
 
 describe("onerror", () => {
@@ -26,10 +26,10 @@ describe("onerror", () => {
       headers: {},
       headerSent: false,
       writable: true,
-      accepts: jest.fn(() => "json"),
-      set: jest.fn(),
+      accepts: vi.fn(() => "json"),
+      set: vi.fn(),
       res: {
-        end: jest.fn(),
+        end: vi.fn(),
       },
       status: undefined,
       type: undefined,
@@ -37,7 +37,7 @@ describe("onerror", () => {
     };
 
     // Clear mock calls
-    (requestErrorHandler as jest.Mock).mockClear();
+    (requestErrorHandler as vi.Mock).mockClear();
   });
 
   it("should report InternalError to Sentry", () => {

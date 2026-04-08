@@ -1,3 +1,3 @@
-jest.mock("i18next-http-backend");
+vi.mock("i18next-http-backend");
 
 export {};

@@ -1,12 +1,37 @@
 diff --git a/node_modules/sequelize-strict-attributes/index.cjs b/node_modules/sequelize-strict-attributes/index.cjs
-index 63598bf..8f3da02 100644
+index 63598bf..f867fa0 100644
 --- a/node_modules/sequelize-strict-attributes/index.cjs
 +++ b/node_modules/sequelize-strict-attributes/index.cjs
-@@ -47,6 +47,7 @@ function guardAttributes(instance) {
+@@ -45,8 +45,14 @@ function guardAttributes(instance) {
+     // Block direct dot-notation access of the attributes.
+     Object.keys(instance.constructor.rawAttributes).forEach(key => {
          if (!loaded_attrs.has(key)) {
++            const existing = Object.getOwnPropertyDescriptor(instance, key);
++            if (existing && !existing.configurable) {
++                console.error(`[strict-attrs] non-configurable OWN prop "${key}" on ${instance.constructor.name}`, existing);
++                return; // skip to avoid crash
++            }
              Object.defineProperty(instance, key, {
                  ...instance.constructor._attributeManipulation[key],
 +                configurable: true,
                  get() {
                      throw new sequelize_1.InstanceError(`Cannot access attribute ${key} on ${instance.constructor.name} omitted from attributes`);
+                 },
+diff --git a/node_modules/sequelize-strict-attributes/index.mjs b/node_modules/sequelize-strict-attributes/index.mjs
+index c899df8..d56cb9b 100644
+--- a/node_modules/sequelize-strict-attributes/index.mjs
++++ b/node_modules/sequelize-strict-attributes/index.mjs
+@@ -38,8 +38,13 @@ function guardAttributes(instance) {
+     // Block direct dot-notation access of the attributes.
+     Object.keys(instance.constructor.rawAttributes).forEach(key => {
+         if (!loaded_attrs.has(key)) {
++            const existing = Object.getOwnPropertyDescriptor(instance, key);
++            if (existing && !existing.configurable) {
++                return;
++            }
+             Object.defineProperty(instance, key, {
+                 ...instance.constructor._attributeManipulation[key],
++                configurable: true,
+                 get() {
+                     throw new InstanceError(`Cannot access attribute ${key} on ${instance.constructor.name} omitted from attributes`);
                  },

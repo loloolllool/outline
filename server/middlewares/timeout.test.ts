@@ -8,7 +8,7 @@ describe("Timeout middleware", () => {
 
     const mockSocket = {
       timeout: originalTimeout,
-      setTimeout: jest.fn(),
+      setTimeout: vi.fn(),
     } as unknown as Socket;
 
     const ctx = {
@@ -17,7 +17,7 @@ describe("Timeout middleware", () => {
       },
     };
 
-    const next = jest.fn();
+    const next = vi.fn();
     const middleware = timeout(newTimeout);
 
     await middleware(
@@ -40,7 +40,7 @@ describe("Timeout middleware", () => {
 
     const mockSocket = {
       timeout: originalTimeout,
-      setTimeout: jest.fn(),
+      setTimeout: vi.fn(),
     } as unknown as Socket;
 
     const ctx = {
@@ -50,7 +50,7 @@ describe("Timeout middleware", () => {
     };
 
     const error = new Error("Test error");
-    const next = jest.fn().mockRejectedValue(error);
+    const next = vi.fn().mockRejectedValue(error);
     const middleware = timeout(newTimeout);
 
     await expect(
@@ -74,7 +74,7 @@ describe("Timeout middleware", () => {
 
     const mockSocket = {
       timeout: undefined,
-      setTimeout: jest.fn(),
+      setTimeout: vi.fn(),
     } as unknown as Socket;
 
     const ctx = {
@@ -83,7 +83,7 @@ describe("Timeout middleware", () => {
       },
     };
 
-    const next = jest.fn();
+    const next = vi.fn();
     const middleware = timeout(newTimeout);
 
     await middleware(

@@ -233,7 +233,7 @@ export function createMigrationRunner(
  * See https://github.com/sequelize/sequelize/issues/14807#issuecomment-1854398131
  */
 export function monkeyPatchSequelizeErrorsForJest(instance: Sequelize) {
-  if (typeof jest === "undefined") {
+  if (!env.isTest) {
     return instance;
   }
 

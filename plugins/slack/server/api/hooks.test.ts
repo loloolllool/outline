@@ -6,8 +6,8 @@ import { getTestServer } from "@server/test/support";
 import env from "../env";
 import * as Slack from "../slack";
 
-jest.mock("../slack", () => ({
-  post: jest.fn(),
+vi.mock("../slack", () => ({
+  post: vi.fn(),
 }));
 
 const server = getTestServer();

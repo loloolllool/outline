@@ -4,10 +4,10 @@ import DeleteAttachmentTask from "@server/queues/tasks/DeleteAttachmentTask";
 import { buildAttachment, buildDocument } from "@server/test/factories";
 import documentPermanentDeleter from "./documentPermanentDeleter";
 
-jest.mock("@server/queues/tasks/DeleteAttachmentTask");
+vi.mock("@server/queues/tasks/DeleteAttachmentTask");
 
 beforeEach(() => {
-  jest.resetAllMocks();
+  vi.resetAllMocks();
 });
 
 describe("documentPermanentDeleter", () => {
@@ -63,7 +63,7 @@ describe("documentPermanentDeleter", () => {
     const countDeletedDoc = await documentPermanentDeleter([document]);
     expect(countDeletedDoc).toEqual(1);
     expect(
-      jest.mocked(DeleteAttachmentTask.prototype.schedule)
+      vi.mocked(DeleteAttachmentTask.prototype.schedule)
     ).toHaveBeenCalledTimes(2);
     expect(
       await Document.unscoped().count({

@@ -7,8 +7,8 @@ export class MutexLock {
    */
   public static get lock() {
     return {
-      acquire: jest.fn().mockResolvedValue({
-        release: jest.fn().mockResolvedValue(true),
+      acquire: vi.fn().mockResolvedValue({
+        release: vi.fn().mockResolvedValue(true),
         expiration: Date.now() + 10000,
       }),
     };

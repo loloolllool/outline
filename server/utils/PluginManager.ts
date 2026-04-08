@@ -157,5 +157,13 @@ export class PluginManager {
     this.loaded = true;
   }
 
+  /**
+   * Mark plugins as already loaded. Used in test environments where plugins
+   * are loaded via import() in setup files instead of require() in loadPlugins().
+   */
+  public static markLoaded() {
+    this.loaded = true;
+  }
+
   private static loaded = false;
 }

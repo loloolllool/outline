@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`#users.activate should require admin 1`] = `
 {
@@ -6,6 +6,15 @@ exports[`#users.activate should require admin 1`] = `
   "message": "Authorization error",
   "ok": false,
   "status": 403,
+}
+`;
+
+exports[`#users.delete > should require authentication 1`] = `
+{
+  "error": "authentication_required",
+  "message": "Authentication required",
+  "ok": false,
+  "status": 401,
 }
 `;
 
@@ -63,7 +72,25 @@ exports[`#users.suspend should require admin 1`] = `
 }
 `;
 
+exports[`#users.update > should require authentication 1`] = `
+{
+  "error": "authentication_required",
+  "message": "Authentication required",
+  "ok": false,
+  "status": 401,
+}
+`;
+
 exports[`#users.update should require authentication 1`] = `
+{
+  "error": "authentication_required",
+  "message": "Authentication required",
+  "ok": false,
+  "status": 401,
+}
+`;
+
+exports[`#users.updateEmail > post > should require authentication 1`] = `
 {
   "error": "authentication_required",
   "message": "Authentication required",

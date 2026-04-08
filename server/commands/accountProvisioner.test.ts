@@ -15,7 +15,7 @@ describe("accountProvisioner", () => {
 
   describe("hosted", () => {
     it("should create a new user and team", async () => {
-      const spy = jest.spyOn(WelcomeEmail.prototype, "schedule");
+      const spy = vi.spyOn(WelcomeEmail.prototype, "schedule");
       const email = faker.internet.email();
       const { user, team, isNewTeam, isNewUser } = await accountProvisioner(
         ctx,
@@ -62,7 +62,7 @@ describe("accountProvisioner", () => {
     });
 
     it("should update exising user and authentication", async () => {
-      const spy = jest.spyOn(WelcomeEmail.prototype, "schedule");
+      const spy = vi.spyOn(WelcomeEmail.prototype, "schedule");
       const existingTeam = await buildTeam();
       const providers = await existingTeam.$get("authenticationProviders");
       const authenticationProvider = providers[0];
@@ -283,7 +283,7 @@ describe("accountProvisioner", () => {
     });
 
     it("should create a new user in an existing team when the domain is allowed", async () => {
-      const spy = jest.spyOn(WelcomeEmail.prototype, "schedule");
+      const spy = vi.spyOn(WelcomeEmail.prototype, "schedule");
       const team = await buildTeam();
       const admin = await buildAdmin({ teamId: team.id });
       const authenticationProviders = await team.$get(
@@ -337,7 +337,7 @@ describe("accountProvisioner", () => {
     });
 
     it("should create a new user in an existing team", async () => {
-      const spy = jest.spyOn(WelcomeEmail.prototype, "schedule");
+      const spy = vi.spyOn(WelcomeEmail.prototype, "schedule");
       const team = await buildTeam();
       const authenticationProviders = await team.$get(
         "authenticationProviders"
@@ -385,7 +385,7 @@ describe("accountProvisioner", () => {
     });
 
     it("should handle emails with capital letters correctly", async () => {
-      const spy = jest.spyOn(WelcomeEmail.prototype, "schedule");
+      const spy = vi.spyOn(WelcomeEmail.prototype, "schedule");
       const email = "Jenny.Tester@EXAMPLE.COM";
 
       const params = {

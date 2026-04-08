@@ -5,7 +5,7 @@ import { sleep } from "@shared/utils/timers";
 import { ConnectionLimitExtension } from "./ConnectionLimitExtension";
 import { EditorVersionExtension } from "./EditorVersionExtension";
 
-jest.mock("@server/env", () => ({
+vi.mock("@server/env", () => ({
   COLLABORATION_MAX_CLIENTS_PER_DOCUMENT: 2,
 }));
 

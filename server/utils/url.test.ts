@@ -3,7 +3,7 @@ import env from "@server/env";
 import { validateUrlNotPrivate } from "./url";
 
 describe("validateUrlNotPrivate", () => {
-  let lookupSpy: jest.SpyInstance;
+  let lookupSpy: vi.SpyInstance;
 
   beforeEach(() => {
     lookupSpy = jest

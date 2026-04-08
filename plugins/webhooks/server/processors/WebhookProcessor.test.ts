@@ -3,11 +3,11 @@ import type { UserEvent } from "@server/types";
 import DeliverWebhookTask from "../tasks/DeliverWebhookTask";
 import WebhookProcessor from "./WebhookProcessor";
 
-jest.mock("../tasks/DeliverWebhookTask");
+vi.mock("../tasks/DeliverWebhookTask");
 const ip = "127.0.0.1";
 
 beforeEach(() => {
-  jest.resetAllMocks();
+  vi.resetAllMocks();
 });
 
 describe("WebhookProcessor", () => {
@@ -30,10 +30,10 @@ describe("WebhookProcessor", () => {
     await processor.perform(event);
 
     expect(
-      jest.mocked(DeliverWebhookTask.prototype.schedule)
+      vi.mocked(DeliverWebhookTask.prototype.schedule)
     ).toHaveBeenCalled();
     expect(
-      jest.mocked(DeliverWebhookTask.prototype.schedule)
+      vi.mocked(DeliverWebhookTask.prototype.schedule)
     ).toHaveBeenCalledWith({
       event,
       subscriptionId: subscription.id,
@@ -58,7 +58,7 @@ describe("WebhookProcessor", () => {
     await processor.perform(event);
 
     expect(
-      jest.mocked(DeliverWebhookTask.prototype.schedule)
+      vi.mocked(DeliverWebhookTask.prototype.schedule)
     ).toHaveBeenCalledTimes(0);
   });
 
@@ -86,19 +86,19 @@ describe("WebhookProcessor", () => {
     await processor.perform(event);
 
     expect(
-      jest.mocked(DeliverWebhookTask.prototype.schedule)
+      vi.mocked(DeliverWebhookTask.prototype.schedule)
     ).toHaveBeenCalled();
     expect(
-      jest.mocked(DeliverWebhookTask.prototype.schedule)
+      vi.mocked(DeliverWebhookTask.prototype.schedule)
     ).toHaveBeenCalledTimes(2);
     expect(
-      jest.mocked(DeliverWebhookTask.prototype.schedule)
+      vi.mocked(DeliverWebhookTask.prototype.schedule)
     ).toHaveBeenCalledWith({
       event,
       subscriptionId: subscription.id,
     });
     expect(
-      jest.mocked(DeliverWebhookTask.prototype.schedule)
+      vi.mocked(DeliverWebhookTask.prototype.schedule)
     ).toHaveBeenCalledWith({
       event,
       subscriptionId: subscriptionTwo.id,

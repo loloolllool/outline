@@ -2,11 +2,11 @@
 // It prevents real Redis clients from being initialized during module imports
 
 // Mock ioredis with ioredis-mock before any imports
-jest.mock("ioredis", () => require("ioredis-mock"));
+vi.mock("ioredis", () => require("ioredis-mock"));
 
 // Mock other Redis-dependent modules
-jest.mock("@server/utils/MutexLock");
-jest.mock("@server/utils/CacheHelper");
+vi.mock("@server/utils/MutexLock");
+vi.mock("@server/utils/CacheHelper");
 
 // Mock AWS SDK signature module to prevent aws_logger open handle
-jest.mock("@aws-sdk/signature-v4-crt", () => ({}));
+vi.mock("@aws-sdk/signature-v4-crt", () => ({}));

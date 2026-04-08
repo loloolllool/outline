@@ -12,7 +12,7 @@ import Collection from "./Collection";
 import Document from "./Document";
 
 beforeEach(() => {
-  jest.resetAllMocks();
+  vi.resetAllMocks();
 });
 
 describe("#url", () => {
@@ -310,7 +310,7 @@ describe("#removeDocument", () => {
     const document = await buildDocument({ collectionId: collection.id });
     await collection.reload();
 
-    jest.spyOn(collection, "save");
+    vi.spyOn(collection, "save");
     await collection.deleteDocument(document);
     expect(collection.save).toHaveBeenCalled();
   });
