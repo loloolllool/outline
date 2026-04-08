@@ -4,7 +4,7 @@ import { execSync } from "node:child_process";
 
 // Load .env.test before anything else so SECRET_KEY etc. are available
 // in forked worker processes.
-dotenv.config({ path: ".env.test" });
+dotenv.config({ path: ".env.test", override: true });
 
 let container: StartedPostgreSqlContainer;
 

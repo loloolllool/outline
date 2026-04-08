@@ -6,6 +6,11 @@ import type { Plugin } from "vite";
  *
  * Standard Vite strips TypeScript types but doesn't handle decorators
  * or emit metadata, which Sequelize-typescript needs.
+ *
+ * Uses `removeClassFieldsWithoutInitializer` to match TypeScript's
+ * `useDefineForClassFields: false` behavior (implied by experimentalDecorators).
+ * This prevents class fields from overwriting Sequelize's getter/setter
+ * properties on model instances.
  */
 export function oxcDecorators(): Plugin {
   return {
@@ -28,6 +33,9 @@ export function oxcDecorators(): Plugin {
         },
         assumptions: {
           setPublicClassFields: true,
+        },
+        typescript: {
+          removeClassFieldsWithoutInitializer: true,
         },
       });
 

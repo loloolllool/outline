@@ -18,7 +18,7 @@ vi.mock("dns", () => ({
   },
 }));
 
-jest
+vi
   .spyOn(Iframely, "requestResource")
   .mockImplementation(() => Promise.resolve({}));
 

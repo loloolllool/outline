@@ -6,7 +6,7 @@ describe("validateUrlNotPrivate", () => {
   let lookupSpy: vi.SpyInstance;
 
   beforeEach(() => {
-    lookupSpy = jest
+    lookupSpy = vi
       .spyOn(dns.promises, "lookup")
       .mockResolvedValue({ address: "93.184.216.34", family: 4 });
   });

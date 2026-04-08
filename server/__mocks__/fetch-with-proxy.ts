@@ -1,9 +1,3 @@
-import fetchMock from "jest-fetch-mock";
-
-fetchMock.enableMocks();
-
-// changes default behavior of fetchMock to use the real 'fetch' implementation.
-// Mocks can now be enabled in each individual test with fetchMock.doMock()
-fetchMock.dontMock();
-
+// Mock fetch-with-proxy to just use the global fetch (which is already
+// mocked by vitest-fetch-mock in the test setup).
 export default fetch;

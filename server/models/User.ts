@@ -790,9 +790,9 @@ class User extends ParanoidModel<
   };
 
   @BeforeCreate
-  static setRandomJwtSecret = (model: User) => {
+  static setRandomJwtSecret(model: User) {
     model.jwtSecret = crypto.randomBytes(64).toString("hex");
-  };
+  }
 
   @BeforeUpdate
   static async checkRoleChange(

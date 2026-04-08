@@ -22,6 +22,9 @@ export default defineProject({
       // Alias ioredis to its mock at the resolve level, replacing
       // the jest.mock("ioredis") call from setupMocks.js.
       "ioredis": "ioredis-mock",
+      // Manual mocks from server/__mocks__/ — only packages that don't
+      // have deep imports (dd-trace has dd-trace/ext/tags so can't be aliased).
+      "bull": path.resolve(__dirname, "server/__mocks__/bull.ts"),
     },
   },
   test: {

@@ -1,4 +1,6 @@
-import fetchMock from "jest-fetch-mock";
+import createFetchMock from "vitest-fetch-mock"
+const fetchMock = createFetchMock(vi);
+fetchMock.enableMocks();
 import { fetchOIDCConfiguration } from "./oidcDiscovery";
 
 beforeEach(() => {
