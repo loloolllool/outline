@@ -30,7 +30,7 @@ class UserPasskey extends IdModel<
   @SkipChangeset
   credentialPublicKey: Buffer;
 
-  @Column
+  @Column(DataType.STRING)
   aaguid: string | null;
 
   @Column(DataType.BIGINT)
@@ -49,11 +49,11 @@ class UserPasskey extends IdModel<
   @Column
   name: string;
 
-  @Column
+  @Column(DataType.STRING)
   userAgent: string | null;
 
   @IsDate
-  @Column
+  @Column(DataType.DATE)
   @SkipChangeset
   lastActiveAt: Date | null;
 

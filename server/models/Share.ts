@@ -114,10 +114,10 @@ class Share extends IdModel<
   @Column
   includeChildDocuments: boolean;
 
-  @Column
+  @Column(DataType.DATE)
   revokedAt: Date | null;
 
-  @Column
+  @Column(DataType.DATE)
   lastAccessedAt: Date | null;
 
   /** Total count of times the shared link has been accessed */
@@ -130,13 +130,13 @@ class Share extends IdModel<
     args: UrlHelper.SHARE_URL_SLUG_REGEX,
     msg: "Must be only alphanumeric and dashes",
   })
-  @Column
+  @Column(DataType.STRING)
   urlId: string | null | undefined;
 
   @Unique
   @Length({ max: 255, msg: "domain must be 255 characters or less" })
   @IsFQDN
-  @Column
+  @Column(DataType.STRING)
   domain: string | null;
 
   @Default(false)

@@ -134,14 +134,14 @@ function wrapInNativeError(err: any): Error {
 
 function readErrorFile(): Buffer {
   if (env.isDevelopment) {
-    return fs.readFileSync(path.join(__dirname, "error.dev.html"));
+    return fs.readFileSync(path.resolve("server/static/error.dev.html"));
   }
 
   if (env.isProduction) {
     return (
       errorHtmlCache ??
       (errorHtmlCache = fs.readFileSync(
-        path.join(__dirname, "error.prod.html")
+        path.resolve("build/server/error.prod.html")
       ))
     );
   }
@@ -149,7 +149,7 @@ function readErrorFile(): Buffer {
   return (
     errorHtmlCache ??
     (errorHtmlCache = fs.readFileSync(
-      path.join(__dirname, "static/error.dev.html")
+      path.resolve("server/static/error.dev.html")
     ))
   );
 }

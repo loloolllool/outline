@@ -56,18 +56,14 @@ const readIndexFile = async (): Promise<Buffer> => {
     }
   }
 
-  if (env.isTest) {
-    return await readFile(path.join(__dirname, "../static/index.html"));
-  }
-
-  if (env.isDevelopment) {
+  if (env.isTest || env.isDevelopment) {
     return await readFile(
-      path.join(__dirname, "../../../server/static/index.html")
+      path.resolve("server/static/index.html")
     );
   }
 
   return (indexHtmlCache = await readFile(
-    path.join(__dirname, "../../app/index.html")
+    path.resolve("build/app/index.html")
   ));
 };
 

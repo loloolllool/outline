@@ -55,25 +55,25 @@ class OAuthClient extends ParanoidModel<
   @AllowNull
   @NotContainsUrl
   @Length({ max: OAuthClientValidation.maxDescriptionLength })
-  @Column
+  @Column(DataType.STRING)
   description: string | null;
 
   @AllowNull
   @NotContainsUrl
   @Length({ max: OAuthClientValidation.maxDeveloperNameLength })
-  @Column
+  @Column(DataType.STRING)
   developerName: string | null;
 
   @AllowNull
   @IsUrlOrRelativePath
   @Length({ max: OAuthClientValidation.maxDeveloperUrlLength })
-  @Column
+  @Column(DataType.STRING)
   developerUrl: string | null;
 
   @AllowNull
   @IsUrlOrRelativePath
   @Length({ max: OAuthClientValidation.maxAvatarUrlLength })
-  @Column
+  @Column(DataType.STRING)
   avatarUrl: string | null;
 
   @Column
@@ -109,14 +109,14 @@ class OAuthClient extends ParanoidModel<
   /** The last time this client was used to make an API request. */
   @AllowNull
   @IsDate
-  @Column
+  @Column(DataType.DATE)
   @SkipChangeset
   lastActiveAt: Date | null;
 
   /** SHA-256 hash of the registration access token (RFC 7592). */
   @AllowNull
   @Unique
-  @Column
+  @Column(DataType.STRING)
   registrationAccessTokenHash: string | null;
 
   /** The cached registration access token. Only available during creation. */

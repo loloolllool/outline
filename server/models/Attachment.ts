@@ -63,11 +63,11 @@ class Attachment extends IdModel<
   @Column
   acl: string;
 
-  @Column
+  @Column(DataType.DATE)
   @SkipChangeset
   lastAccessedAt: Date | null;
 
-  @Column
+  @Column(DataType.DATE)
   expiresAt: Date | null;
 
   // getters

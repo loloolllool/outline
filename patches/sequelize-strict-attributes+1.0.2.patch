@@ -1,0 +1,12 @@
+diff --git a/node_modules/sequelize-strict-attributes/index.cjs b/node_modules/sequelize-strict-attributes/index.cjs
+index 63598bf..8f3da02 100644
+--- a/node_modules/sequelize-strict-attributes/index.cjs
++++ b/node_modules/sequelize-strict-attributes/index.cjs
+@@ -47,6 +47,7 @@ function guardAttributes(instance) {
+         if (!loaded_attrs.has(key)) {
+             Object.defineProperty(instance, key, {
+                 ...instance.constructor._attributeManipulation[key],
++                configurable: true,
+                 get() {
+                     throw new sequelize_1.InstanceError(`Cannot access attribute ${key} on ${instance.constructor.name} omitted from attributes`);
+                 },

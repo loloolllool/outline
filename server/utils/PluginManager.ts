@@ -1,5 +1,3 @@
-import path from "node:path";
-import { glob } from "glob";
 import type Router from "koa-router";
 import isArray from "lodash/isArray";
 import sortBy from "lodash/sortBy";
@@ -133,19 +131,29 @@ export class PluginManager {
   }
 
   /**
-   * Load plugin server components (anything in the `/server/` directory of a plugin will be loaded)
+   * Load all plugin server components. Each plugin's index.ts self-registers
+   * via PluginManager.add() when imported.
    */
   public static loadPlugins() {
     if (this.loaded) {
       return;
     }
-    const rootDir = env.ENVIRONMENT === "test" ? "" : "build";
-
-    glob
-      .sync(path.join(rootDir, "plugins/*/server/!(*.test|schema).[jt]s"))
-      .forEach((filePath: string) =>
-        require(path.join(process.cwd(), filePath))
-      );
+    require("plugins/azure/server");
+    require("plugins/discord/server");
+    require("plugins/email/server");
+    require("plugins/figma/server");
+    require("plugins/github/server");
+    require("plugins/gitlab/server");
+    require("plugins/google/server");
+    require("plugins/iframely/server");
+    require("plugins/linear/server");
+    require("plugins/notion/server");
+    require("plugins/oidc/server");
+    require("plugins/passkeys/server");
+    require("plugins/search-postgres/server");
+    require("plugins/slack/server");
+    require("plugins/storage/server");
+    require("plugins/webhooks/server");
     this.loaded = true;
   }
 

@@ -82,12 +82,12 @@ class ApiKey extends ParanoidModel<
 
   /** The date and time when this API key will expire */
   @IsDate
-  @Column
+  @Column(DataType.DATE)
   expiresAt: Date | null;
 
   /** The date and time when this API key was last used */
   @IsDate
-  @Column
+  @Column(DataType.DATE)
   @SkipChangeset
   lastActiveAt: Date | null;
 

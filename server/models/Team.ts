@@ -117,13 +117,13 @@ class Team extends ParanoidModel<
     args: [RESERVED_SUBDOMAINS],
     msg: "You chose a restricted word, please try another.",
   })
-  @Column
+  @Column(DataType.STRING)
   subdomain: string | null;
 
   @Unique
   @Length({ max: 255, msg: "domain must be 255 characters or less" })
   @IsFQDN
-  @Column
+  @Column(DataType.STRING)
   domain: string | null;
 
   @IsUUID(4)
@@ -234,14 +234,14 @@ class Team extends ParanoidModel<
   preferences: TeamPreferences | null;
 
   @IsDate
-  @Column
+  @Column(DataType.DATE)
   suspendedAt: Date | null;
 
   @Column(DataType.JSONB)
   flags: { [key in TeamFlag]?: number } | null;
 
   @IsDate
-  @Column
+  @Column(DataType.DATE)
   @SkipChangeset
   lastActiveAt: Date | null;
 

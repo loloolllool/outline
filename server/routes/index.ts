@@ -30,7 +30,7 @@ router.use(["/images/*", "/email/*", "/fonts/*"], async (ctx, next) => {
   if (ctx.method === "HEAD" || ctx.method === "GET") {
     try {
       done = await send(ctx, ctx.path, {
-        root: path.resolve(__dirname, "../../../public"),
+        root: path.resolve("public"),
         // 7 day expiry, these assets are mostly static but do not contain a hash
         maxAge: Day.ms * 7,
         setHeaders: (res) => {
@@ -66,7 +66,7 @@ if (env.isProduction) {
       }
 
       await send(ctx, pathname, {
-        root: path.join(__dirname, "../../app/"),
+        root: path.resolve("build/app/"),
         // Hashed static assets get 1 year expiry plus immutable flag
         maxAge: Day.ms * 365,
         immutable: true,
@@ -107,7 +107,7 @@ router.get("/locales/:lng.json", async (ctx) => {
       );
       res.setHeader("Access-Control-Allow-Origin", "*");
     },
-    root: path.join(__dirname, "../../shared/i18n/locales"),
+    root: path.resolve("shared/i18n/locales"),
   });
 });
 

@@ -2,7 +2,7 @@
 /* oxlint-disable @typescript-oxlint/no-var-requires */
 /* oxlint-disable no-undef */
 const { exec } = require("child_process");
-const { readdirSync, existsSync } = require("fs");
+const { readdirSync } = require("fs");
 
 const getDirectories = (source) =>
   readdirSync(source, { withFileTypes: true })
@@ -27,56 +27,25 @@ function execAsync(cmd) {
 }
 
 async function build() {
-  // Clean previous build
   console.log("Clean previous build…");
+  await execAsync("rm -rf ./build/server ./build/shared ./build/plugins ./build/_virtual");
 
-  await Promise.all([
-    execAsync("rm -rf ./build/server"),
-    execAsync("rm -rf ./build/plugins"),
-  ]);
-
-  const d = getDirectories("./plugins");
-
-  // Compile server and shared
+  // Rolldown bundles server + shared + plugins into a single file (~90ms).
   console.log("Compiling…");
-  await Promise.all([
-    execAsync(
-      "yarn babel --extensions .ts,.tsx --quiet -d ./build/server ./server"
-    ),
-    execAsync(
-      "yarn babel --extensions .ts,.tsx --quiet -d ./build/shared ./shared"
-    ),
-  ]);
-
-  for (const plugin of d) {
-    const hasServer = existsSync(`./plugins/${plugin}/server`);
-
-    if (hasServer) {
-      await execAsync(
-        `yarn babel --extensions .ts,.tsx --quiet -d "./build/plugins/${plugin}/server" "./plugins/${plugin}/server"`
-      );
-    }
-
-    const hasShared = existsSync(`./plugins/${plugin}/shared`);
-
-    if (hasShared) {
-      await execAsync(
-        `yarn babel --extensions .ts,.tsx --quiet -d "./build/plugins/${plugin}/shared" "./plugins/${plugin}/shared"`
-      );
-    }
-  }
+  await execAsync("node_modules/.bin/rolldown -c rolldown.config.server.mjs");
 
   // Copy static files
   console.log("Copying static files…");
+  const d = getDirectories("./plugins");
   await Promise.all([
     execAsync(
-      "cp ./server/collaboration/Procfile ./build/server/collaboration/Procfile"
+      "mkdir -p ./build/server/collaboration && cp ./server/collaboration/Procfile ./build/server/collaboration/Procfile"
     ),
     execAsync(
-      "cp ./server/static/error.dev.html ./build/server/error.dev.html"
+      "cp ./server/static/error.dev.html ./build/server/error.dev.html 2>/dev/null || :"
     ),
     execAsync(
-      "cp ./server/static/error.prod.html ./build/server/error.prod.html"
+      "cp ./server/static/error.prod.html ./build/server/error.prod.html 2>/dev/null || :"
     ),
     execAsync("cp package.json ./build"),
     ...d.map(async (plugin) =>

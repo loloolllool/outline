@@ -34,9 +34,6 @@ export async function initI18n() {
       loadPath: (language: string) =>
         path.resolve(
           path.join(
-            __dirname,
-            "..",
-            "..",
             "shared",
             "i18n",
             "locales",

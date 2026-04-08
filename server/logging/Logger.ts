@@ -8,7 +8,6 @@ import winston from "winston";
 import env from "@server/env";
 import Metrics from "@server/logging/Metrics";
 import Sentry from "@server/logging/sentry";
-import ShutdownHelper from "@server/utils/ShutdownHelper";
 import * as Tracing from "./tracer";
 
 type LogCategory =
@@ -181,7 +180,11 @@ class Logger {
    */
   public fatal(message: string, error: Error, extra?: Extra) {
     this.error(message, error, extra);
-    void ShutdownHelper.execute(1);
+    // Dynamic import to break circular dependency with ShutdownHelper,
+    // which imports Logger. This is fine since fatal() is a terminal operation.
+    void import("@server/utils/ShutdownHelper").then(({ default: sh }) =>
+      sh.execute(1)
+    );
   }
 
   /**

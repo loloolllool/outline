@@ -10,7 +10,7 @@ export function getSSLOptions() {
   function safeReadFile(name: string) {
     try {
       return fs.readFileSync(
-        path.normalize(`${__dirname}/../../../${name}`),
+        path.resolve(name),
         "utf8"
       );
     } catch (_err) {

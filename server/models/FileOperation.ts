@@ -73,10 +73,10 @@ class FileOperation extends ParanoidModel<
   @Column
   key: string;
 
-  @Column
+  @Column(DataType.STRING)
   url?: string | null;
 
-  @Column
+  @Column(DataType.STRING)
   error: string | null;
 
   @Column(DataType.BIGINT)
