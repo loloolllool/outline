@@ -26,45 +26,61 @@ function execAsync(cmd) {
   });
 }
 
+// SWC flags shared by all compilations
+const SWC = "yarn swc --extensions .ts,.tsx -q --ignore '**/*.test.ts,**/__mocks__/**'";
+
+// Babel is only used for Sequelize model files — they need
+// babel-plugin-transform-typescript-metadata which correctly resolves
+// nullable union types (e.g. `Date | null` → Date) in decorator metadata.
+// SWC and OXC both incorrectly emit Object for these.
+const BABEL = "yarn babel --extensions .ts,.tsx --quiet";
+
 async function build() {
   // Clean previous build
   console.log("Clean previous build…");
 
   await Promise.all([
     execAsync("rm -rf ./build/server"),
+    execAsync("rm -rf ./build/shared"),
     execAsync("rm -rf ./build/plugins"),
   ]);
 
   const d = getDirectories("./plugins");
 
-  // Compile server and shared
+  // Compile server, shared, and plugins in parallel.
+  // Use SWC (Rust-based, ~50x faster) for everything, except
+  // server/models/ which needs Babel for decorator metadata.
+  // SWC and OXC both incorrectly emit Object for nullable union types
+  // (e.g. `Date | null`) in decorator metadata, breaking sequelize-typescript.
   console.log("Compiling…");
   await Promise.all([
+    // SWC: server (excluding models/)
     execAsync(
-      "yarn babel --extensions .ts,.tsx --quiet -d ./build/server ./server"
+      `${SWC} --strip-leading-paths -d ./build/server ./server --ignore '**/*.test.ts,**/__mocks__/**,**/models/**'`
     ),
+    // Babel: server/models/ (needs correct decorator metadata)
+    execAsync(`${BABEL} -d ./build/server/models ./server/models`),
+    // SWC: shared
     execAsync(
-      "yarn babel --extensions .ts,.tsx --quiet -d ./build/shared ./shared"
+      `${SWC} --strip-leading-paths -d ./build/shared ./shared`
     ),
+    // Plugins: compile all with SWC (no --strip-leading-paths so paths are preserved)
+    execAsync(
+      `${SWC} -d ./build ./plugins --ignore '**/*.test.ts,**/__mocks__/**,**/client/**'`
+    ),
+    // Babel: plugin model directories that need decorator metadata
+    ...d.flatMap((plugin) => {
+      const hasModel = existsSync(`./plugins/${plugin}/server/model`);
+      if (hasModel) {
+        return [
+          execAsync(
+            `${BABEL} -d "./build/plugins/${plugin}/server/model" "./plugins/${plugin}/server/model"`
+          ),
+        ];
+      }
+      return [];
+    }),
   ]);
-
-  for (const plugin of d) {
-    const hasServer = existsSync(`./plugins/${plugin}/server`);
-
-    if (hasServer) {
-      await execAsync(
-        `yarn babel --extensions .ts,.tsx --quiet -d "./build/plugins/${plugin}/server" "./plugins/${plugin}/server"`
-      );
-    }
-
-    const hasShared = existsSync(`./plugins/${plugin}/shared`);
-
-    if (hasShared) {
-      await execAsync(
-        `yarn babel --extensions .ts,.tsx --quiet -d "./build/plugins/${plugin}/shared" "./plugins/${plugin}/shared"`
-      );
-    }
-  }
 
   // Copy static files
   console.log("Copying static files…");
