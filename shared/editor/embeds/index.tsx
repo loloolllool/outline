@@ -20,6 +20,7 @@ import Spotify from "./Spotify";
 import Trello from "./Trello";
 import Vimeo from "./Vimeo";
 import YouTube from "./YouTube";
+import OutlineRandom from "./OutlineRandom";
 import PlantUmlDiagrams from "./PlantUml";
 
 export type EmbedProps = {
@@ -733,6 +734,16 @@ const embeds: EmbedDescriptor[] = [
     ],
     icon: <Img src="/images/plantuml.png" alt="PlantUml" />,
     component: PlantUmlDiagrams,
+  }),
+  new EmbedDescriptor({
+    id: "outline-random",
+    title: "Random Document",
+    keywords: "outline random surprise",
+    placeholder: "Type outline://random",
+    defaultHidden: false,
+    regexMatch: [/^outline:\/\/random$/i],
+    icon: <BrowserIcon />,
+    component: OutlineRandom,
   }),
   /* The generic iframe embed should always be the last one */
   new EmbedDescriptor({

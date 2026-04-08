@@ -396,7 +396,7 @@
   "Client type": "Client type",
   "Confidential": "Confidential",
   "Suitable for server-side applications": "Suitable for server-side applications",
-  "Public": "Public",
+  "Public": "Publik",
   "Suitable for client-side or mobile applications": "Suitable for client-side or mobile applications",
   "Icon": "Ikon",
   "OAuth client icon": "OAuth klient ikon",
@@ -1564,5 +1564,11 @@
   "Double click to edit": "Double click to edit",
   "Open": "Öppna",
   "Loading": "Laddar",
-  "Error loading data": "Fel vid inläsning av data"
+  "Error loading data": "Fel vid inläsning av data",
+  "Internal": "Intern",
+  "Restricted": "Begränsad",
+  "Secret": "Hemlig",
+  "Classify": "Klassificera",
+  "Document classification": "Dokumentklassificering",
+  "Remove classification": "Ta bort klassificering"
 }

@@ -34,6 +34,7 @@ import DocumentMenu from "~/menus/DocumentMenu";
 import NewChildDocumentMenu from "~/menus/NewChildDocumentMenu";
 import TableOfContentsMenu from "~/menus/TableOfContentsMenu";
 import TemplatesMenu from "~/menus/TemplatesMenu";
+import { Hook, PluginManager } from "~/utils/PluginManager";
 import { documentEditPath } from "~/utils/routeHelpers";
 import ObservingBanner from "./ObservingBanner";
 import PublicBreadcrumb from "./PublicBreadcrumb";
@@ -234,6 +235,10 @@ function DocumentHeader({
                 document={document as Document}
                 color={theme.textSecondary}
               />
+              {PluginManager.getHooks(Hook.DocumentHeader).map((plugin) => {
+                const Component = plugin.value.component;
+                return <Component key={plugin.id} documentId={document.id} />;
+              })}
             </DocumentBreadcrumb>
           )
         }

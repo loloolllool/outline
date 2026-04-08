@@ -1,0 +1,6 @@
+{
+  "id": "classification",
+  "name": "Document Classification",
+  "priority": 100,
+  "description": "Adds content classification levels to documents."
+}

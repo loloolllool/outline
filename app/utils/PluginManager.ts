@@ -15,6 +15,7 @@ export enum Hook {
   Settings = "settings",
   Imports = "imports",
   Icon = "icon",
+  DocumentHeader = "documentHeader",
 }
 
 /**
@@ -46,6 +47,10 @@ type PluginValueMap = {
     action: React.ReactElement;
   };
   [Hook.Icon]: React.ElementType;
+  [Hook.DocumentHeader]: {
+    /** The component to render in the document header. */
+    component: React.ComponentType<{ documentId: string }>;
+  };
 };
 
 export type Plugin<T extends Hook> = {
